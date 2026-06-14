@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌟 कृष्णव छौंकर स्मार्ट स्कूल - World's Most Advanced Kids School</title>
+    <style>
+        :root {
+            --bg: #0a0a1a;
+            --card: rgba(255, 255, 255, 0.05);
+            --glass: rgba(255, 255, 255, 0.1);
+            --text: #ffffff;
+            --gold: #ffd700;
+            --pink: #ff69b4;
+            --blue: #4dc9f6;
+            --green: #00e676;
+            --purple: #b388ff;
+            --orange: #ff9100;
+            --red: #ff5252;
+            --cyan: #00e5ff;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            --radius: 24px;
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .light-mode {
+            --bg: #f5f5ff;
+            --card: rgba(255, 255, 255, 0.8);
+            --glass: rgba(255, 255, 255, 0.6);
+            --text: #1a1a2e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Poppins', 'Comic Sans MS', cursive, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            transition: var(--transition);
+            min-height: 100vh;
+        }
+
+        /* ===== ANIMATED BACKGROUND ===== */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            background: radial-gradient(ellipse at 20% 50%, rgba(255, 105, 180, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(77, 201, 246, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 80%, rgba(179, 136, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 60% 40%, rgba(0, 229, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 30% 70%, rgba(255, 145, 0, 0.1) 0%, transparent 50%);
+            animation: bgShift 15s ease-in-out infinite;
+        }
+
+        @keyframes bgShift {
+            0%,
+            100% {
+                background-position: 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%;
+            }
+            25% {
+                background-position: 10% 5%, -5% 10%, 8% -5%, -3% 8%, 5% -3%;
+            }
+            50% {
+                background-position: 5% -8%, 8% -3%, -5% 10%, 10% -5%, -8% 5%;
+            }
+            75% {
+                background-position: -5% 10%, 3% 8%, -10% -3%, 5% 5%, 10% -8%;
+            }
+        }
+
+        /* ===== FLOATING PARTICLES ===== */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            animation: floatUp linear infinite;
+            opacity: 0.6;
+        }
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        /* ===== GLASS HEADER ===== */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--glass);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+            padding: 12px 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+        .header .logo {
+            font-size: 22px;
+            font-weight: 900;
+            background: linear-gradient(45deg, #ffd700, #ff69b4, #4dc9f6, #00e676);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: logoShine 3s infinite;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        @keyframes logoShine {
+            0%,
+            100% {
+                filter: brightness(1);
+            }
+            50% {
+                filter: brightness(1.5);
+            }
+        }
+        .header .logo .mascot {
+            font-size: 40px;
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+        .header-btns {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .header-btns button {
+            padding: 8px 16px;
+            border-radius: 50px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            background: var(--glass);
+            color: var(--text);
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 13px;
+            font-family: inherit;
+            backdrop-filter: blur(10px);
+        }
+        .header-btns button:hover {
+            border-color: #ffd700;
+            background: rgba(255, 215, 0, 0.2);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+        }
+        .header-btns .mode-btn {
+            font-size: 20px;
+            padding: 8px 12px;
+            border-radius: 50%;
+        }
+
+        /* ===== MAIN CONTAINER ===== */
+        .main {
+            position: relative;
+            z-index: 1;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* ===== GLASS CARD ===== */
+        .glass-card {
+            background: var(--card);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            border-radius: var(--radius);
+            padding: 35px 25px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            animation: fadeInUp 0.6s ease;
+        }
+        .glass-card:hover {
+            border-color: rgba(255, 215, 0, 0.5);
+            box-shadow: 0 15px 50px rgba(255, 215, 0, 0.2);
+            transform: translateY(-5px);
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== WELCOME SCREEN ===== */
+        .welcome-section {
+            text-align: center;
+            padding: 50px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        .welcome-section .big-title {
+            font-size: clamp(28px, 5vw, 50px);
+            font-weight: 900;
+            margin: 20px 0;
+            background: linear-gradient(45deg, #ffd700, #ff69b4, #4dc9f6, #00e676, #ff9100);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: rainbowText 4s linear infinite;
+            background-size: 300% 300%;
+        }
+        @keyframes rainbowText {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+        .mascot-teacher {
+            font-size: 120px;
+            animation: teacherFloat 3s ease-in-out infinite;
+            filter: drop-shadow(0 20px 40px rgba(255, 215, 0, 0.5));
+        }
+        @keyframes teacherFloat {
+            0%,
+            100% {
+                transform: translateY(0) rotate(-5deg);
+            }
+            50% {
+                transform: translateY(-25px) rotate(5deg);
+            }
+        }
+        .welcome-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+        .btn-3d {
+            padding: 16px 35px;
+            border-radius: 50px;
+            border: none;
+            font-size: 18px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: inherit;
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .btn-3d::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: 0.5s;
+        }
+        .btn-3d:hover::before {
+            left: 100%;
+        }
+        .btn-3d:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+        .btn-start {
+            background: linear-gradient(135deg, #ffd700, #ff9100);
+            color: #000;
+        }
+        .btn-nursery {
+            background: linear-gradient(135deg, #ff69b4, #ff5252);
+            color: #fff;
+        }
+        .btn-lkg {
+            background: linear-gradient(135deg, #4dc9f6, #00e5ff);
+            color: #000;
+        }
+        .btn-ukg {
+            background: linear-gradient(135deg, #b388ff, #651fff);
+            color: #fff;
+        }
+        .btn-parents {
+            background: linear-gradient(135deg, #00e676, #00c853);
+            color: #000;
+        }
+        .btn-ai {
+            background: linear-gradient(135deg, #ff4081, #ff80ab);
+            color: #fff;
+        }
+
+        /* ===== CONTENT SECTIONS ===== */
+        .content-section {
+            display: none;
+            animation: fadeInUp 0.5s ease;
+        }
+        .content-section.active {
+            display: block;
+        }
+
+        /* ===== LETTER GRID ===== */
+        .letter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .letter-box {
+            background: var(--glass);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 20px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 30px;
+            font-weight: 900;
+            backdrop-filter: blur(10px);
+        }
+        .letter-box:hover {
+            transform: scale(1.1) rotate(-5deg);
+            border-color: #ffd700;
+            box-shadow: 0 15px 40px rgba(255, 215, 0, 0.4);
+            background: rgba(255, 215, 0, 0.15);
+        }
+        .letter-box .small-letter {
+            font-size: 18px;
+            opacity: 0.7;
+        }
+
+        /* ===== POPUP ===== */
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(10px);
+        }
+        .popup-overlay.active {
+            display: flex;
+        }
+        .popup {
+            background: var(--card);
+            backdrop-filter: blur(30px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 30px;
+            padding: 40px 30px;
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            animation: popIn 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+        @keyframes popIn {
+            from {
+                transform: scale(0);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        .popup .big-emoji {
+            font-size: 120px;
+            animation: popBounce 0.6s ease;
+        }
+        @keyframes popBounce {
+            0% {
+                transform: scale(0);
+            }
+            60% {
+                transform: scale(1.3);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+        .popup .big-letter {
+            font-size: 100px;
+            font-weight: 900;
+            background: linear-gradient(45deg, #ffd700, #ff69b4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ===== DRAWING CANVAS ===== */
+        .drawing-canvas {
+            background: #fff;
+            border-radius: 20px;
+            cursor: crosshair;
+            max-width: 100%;
+            border: 4px solid #ffd700;
+            box-shadow: var(--shadow);
+        }
+        .color-palette {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 15px 0;
+        }
+        .color-dot {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: 3px solid #fff;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        .color-dot:hover {
+            transform: scale(1.3);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+        }
+
+        /* ===== STORY BOOK ===== */
+        .story-book {
+            background: linear-gradient(135deg, #fff8e1, #fff3e0);
+            color: #333;
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            border: 8px solid #ffd700;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            position: relative;
+            min-height: 400px;
+        }
+        .story-book .story-img {
+            font-size: 100px;
+            margin: 20px 0;
+        }
+        .story-book .story-text {
+            font-size: 22px;
+            line-height: 1.8;
+            margin: 20px 0;
+        }
+        .story-nav {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        /* ===== PROGRESS ===== */
+        .progress-bar-container {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            height: 30px;
+            overflow: hidden;
+            margin: 15px 0;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        .progress-bar-fill {
+            height: 100%;
+            border-radius: 50px;
+            background: linear-gradient(90deg, #00e676, #ffd700, #ff69b4);
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: #000;
+            font-size: 14px;
+        }
+
+        /* ===== CERTIFICATE ===== */
+        .certificate {
+            background: linear-gradient(135deg, #ffffff 0%, #fff8e1 50%, #ffffff 100%);
+            color: #1a1a2e;
+            padding: 50px 30px;
+            border-radius: 20px;
+            text-align: center;
+            border: 15px solid #ffd700;
+            position: relative;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+        }
+        .certificate .gold-seal {
+            font-size: 100px;
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            opacity: 0.8;
+        }
+        .certificate h2 {
+            font-size: 36px;
+            color: #1a1a2e;
+        }
+        .certificate .name {
+            font-size: 48px;
+            color: #b8860b;
+            font-weight: 900;
+        }
+
+        /* ===== AI CHAT ===== */
+        .ai-chat-box {
+            background: var(--glass);
+            border-radius: 20px;
+            padding: 25px;
+            min-height: 300px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        .ai-chat-messages {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-bottom: 15px;
+        }
+        .ai-msg {
+            padding: 12px 18px;
+            border-radius: 20px;
+            margin: 8px 0;
+            animation: fadeInUp 0.3s ease;
+        }
+        .ai-msg.user {
+            background: #4dc9f6;
+            color: #000;
+            text-align: right;
+        }
+        .ai-msg.bot {
+            background: var(--glass);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .ai-input-row {
+            display: flex;
+            gap: 10px;
+        }
+        .ai-input-row input {
+            flex: 1;
+            padding: 14px 20px;
+            border-radius: 50px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            background: var(--glass);
+            color: var(--text);
+            font-size: 16px;
+            font-family: inherit;
+        }
+        .ai-input-row button {
+            padding: 14px 25px;
+            border-radius: 50px;
+            background: #ff69b4;
+            color: #fff;
+            border: none;
+            font-weight: 800;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        /* ===== GAMES ===== */
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 15px;
+        }
+        .game-card {
+            background: var(--glass);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 25px;
+            padding: 25px 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 40px;
+        }
+        .game-card:hover {
+            transform: translateY(-10px) rotate(3deg);
+            border-color: #ffd700;
+            box-shadow: 0 20px 50px rgba(255, 215, 0, 0.3);
+        }
+        .game-card .game-name {
+            font-size: 16px;
+            font-weight: 700;
+            margin-top: 10px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .header .logo {
+                font-size: 16px;
+            }
+            .header .logo .mascot {
+                font-size: 28px;
+            }
+            .header-btns button {
+                padding: 6px 10px;
+                font-size: 11px;
+            }
+            .btn-3d {
+                padding: 12px 22px;
+                font-size: 14px;
+            }
+            .letter-grid {
+                grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+                gap: 10px;
+            }
+            .letter-box {
+                font-size: 22px;
+                padding: 15px 5px;
+            }
+            .glass-card {
+                padding: 20px 15px;
+            }
+            .popup {
+                padding: 25px 15px;
+            }
+            .popup .big-emoji {
+                font-size: 80px;
+            }
+            .popup .big-letter {
+                font-size: 60px;
+            }
+            .certificate h2 {
+                font-size: 22px;
+            }
+            .certificate .name {
+                font-size: 28px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .header-btns {
+                gap: 4px;
+            }
+            .header-btns button {
+                padding: 5px 8px;
+                font-size: 10px;
+            }
+            .btn-3d {
+                padding: 10px 16px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- BACKGROUND EFFECTS -->
+    <div class="bg-animation"></div>
+    <div class="particles" id="particles"></div>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="logo">
+            <span class="mascot">🤖</span>
+            <span>कृष्णव छौंकर स्मार्ट स्कूल</span>
+        </div>
+        <div class="header-btns">
+            <button onclick="navigate('home')">🏠</button>
+            <button onclick="navigate('lkg')">🔤 LKG</button>
+            <button onclick="navigate('maths')">🔢 Maths</button>
+            <button onclick="navigate('drawing')">🎨 Draw</button>
+            <button onclick="navigate('stories')">📚 Stories</button>
+            <button onclick="navigate('games')">🎮 Games</button>
+            <button onclick="navigate('ai')">🤖 AI</button>
+            <button onclick="navigate('certificate')">🏆</button>
+            <button class="mode-btn" onclick="toggleMode()" title="Dark/Light">🌓</button>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <!-- HOME -->
+        <div id="section-home" class="content-section active">
+            <div class="glass-card welcome-section">
+                <div class="mascot-teacher">🤖👨‍🏫</div>
+                <h1 class="big-title">🌟 Welcome To Krishnav Chhonkar Smart School 🌟</h1>
+                <p style="font-size:22px;color:#ffd700;">World's Most Advanced AI Learning School For Kids</p>
+                <p style="font-size:18px;opacity:0.8;">🎓 Nursery | LKG | UKG | Complete Digital Education</p>
+                <div class="welcome-buttons">
+                    <button class="btn-3d btn-start" onclick="navigate('lkg')">🚀 Start Learning</button>
+                    <button class="btn-3d btn-nursery" onclick="speak('Nursery coming soon')">👶 Nursery</button>
+                    <button class="btn-3d btn-lkg" onclick="navigate('lkg')">🔤 LKG Course</button>
+                    <button class="btn-3d btn-ukg" onclick="speak('UKG coming soon')">📖 UKG Course</button>
+                    <button class="btn-3d btn-parents" onclick="navigate('parents')">👨‍👩‍👧 Parents Corner</button>
+                    <button class="btn-3d btn-ai" onclick="navigate('ai')">🤖 AI Teacher</button>
+                </div>
+            </div>
+            <div class="glass-card" style="text-align:center;">
+                <h2 style="color:#ffd700;">🎯 Quick Access</h2>
+                <div class="game-grid" style="margin-top:15px;">
+                    <div class="game-card" onclick="navigate('games')"><span>🧠</span><div class="game-name">Games Zone</div></div>
+                    <div class="game-card" onclick="navigate('drawing')"><span>🎨</span><div class="game-name">Drawing Zone</div></div>
+                    <div class="game-card" onclick="navigate('stories')"><span>📚</span><div class="game-name">Story World</div></div>
+                    <div class="game-card" onclick="navigate('quiz')"><span>🏆</span><div class="game-name">Quiz Zone</div></div>
+                    <div class="game-card" onclick="navigate('progress')"><span>📈</span><div class="game-name">Progress Report</div></div>
+                    <div class="game-card" onclick="navigate('certificate')"><span>🎓</span><div class="game-name">Certificates</div></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- LKG ENGLISH -->
+        <div id="section-lkg" class="content-section">
+            <div class="glass-card">
+                <h2 style="text-align:center;color:#ffd700;font-size:30px;">🔤 LKG English - A to Z Complete</h2>
+                <p style="text-align:center;opacity:0.8;">Click any letter to learn with voice, picture & animation!</p>
+                <div class="letter-grid" id="letterGrid"></div>
+            </div>
+        </div>
+
+        <!-- MATHS -->
+        <div id="section-maths" class="content-section">
+            <div class="glass-card">
+                <h2 style="text-align:center;color:#ffd700;font-size:30px;">🔢 Maths - Numbers & Counting</h2>
+                <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:20px 0;">
+                    <button class="btn-3d btn-start" onclick="showMathsTopic('counting')">1-100 Counting</button>
+                    <button class="btn-3d btn-lkg" onclick="showMathsTopic('addition')">➕ Addition</button>
+                    <button class="btn-3d btn-nursery" onclick="showMathsTopic('subtraction')">➖ Subtraction</button>
+                    <button class="btn-3d btn-ukg" onclick="showMathsTopic('shapes')">🔺 Shapes</button>
+                    <button class="btn-3d btn-parents" onclick="showMathsTopic('tables')">📊 Tables</button>
+                </div>
+                <div id="mathsContent"></div>
+            </div>
+        </div>
+
+        <!-- DRAWING -->
+        <div id="section-drawing" class="content-section">
+            <div class="glass-card" style="text-align:center;">
+                <h2 style="color:#ffd700;font-size:30px;">🎨 Drawing & Coloring Zone</h2>
+                <div class="color-palette">
+                    <div class="color-dot" style="background:red;" onclick="setDrawColor('red')"></div>
+                    <div class="color-dot" style="background:blue;" onclick="setDrawColor('blue')"></div>
+                    <div class="color-dot" style="background:green;" onclick="setDrawColor('green')"></div>
+                    <div class="color-dot" style="background:yellow;" onclick="setDrawColor('yellow')"></div>
+                    <div class="color-dot" style="background:purple;" onclick="setDrawColor('purple')"></div>
+                    <div class="color-dot" style="background:orange;" onclick="setDrawColor('orange')"></div>
+                    <div class="color-dot" style="background:black;" onclick="setDrawColor('black')"></div>
+                    <div class="color-dot" style="background:pink;" onclick="setDrawColor('pink')"></div>
+                </div>
+                <canvas id="drawCanvas" class="drawing-canvas" width="800" height="500"></canvas>
+                <div style="margin-top:15px;display:flex;gap:10px;justify-content:center;">
+                    <button class="btn-3d btn-nursery" onclick="clearCanvas()">🗑️ Clear</button>
+                    <button class="btn-3d btn-parents" onclick="saveDrawing()">💾 Save</button>
+                    <button class="btn-3d btn-ai" onclick="aiDrawingSuggestion()">🤖 AI Suggest</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- STORIES -->
+        <div id="section-stories" class="content-section">
+            <div class="glass-card">
+                <h2 style="text-align:center;color:#ffd700;font-size:30px;">📚 Story World - 100+ Stories</h2>
+                <div class="story-book" id="storyBook">
+                    <div class="story-img" id="storyImg">🦕</div>
+                    <h3 id="storyTitle" style="color:#b8860b;">Day 1: छोटा डायनासोर और जादुई जंगल</h3>
+                    <p class="story-text" id="storyText">
+                        एक बार की बात है, एक छोटा सा डायनासोर था जिसका नाम गोलू था।
+                        वो एक जादुई जंगल में रहता था जहाँ पेड़ बातें करते थे और फूल गाना गाते थे!
+                    </p>
+                    <div class="story-nav">
+                        <button class="btn-3d btn-lkg" onclick="prevStory()">⬅️ Previous</button>
+                        <button class="btn-3d btn-start" onclick="readStoryAloud()">🔊 Read Aloud</button>
+                        <button class="btn-3d btn-lkg" onclick="nextStory()">Next ➡️</button>
+                    </div>
+                </div>
+                <p id="storyPageNum" style="text-align:center;margin-top:15px;opacity:0.7;">Page 1 of 100</p>
+            </div>
+        </div>
+
+        <!-- GAMES -->
+        <div id="section-games" class="content-section">
+            <div class="glass-card">
+                <h2 style="text-align:center;color:#ffd700;font-size:30px;">🎮 Games Zone</h2>
+                <div class="game-grid">
+                    <div class="game-card" onclick="startGame('memory')"><span>🧠</span><div class="game-name">Memory Game</div></div>
+                    <div class="game-card" onclick="startGame('alphabet')"><span>🔤</span><div class="game-name">Alphabet Game</div></div>
+                    <div class="game-card" onclick="startGame('number')"><span>🔢</span><div class="game-name">Number Game</div></div>
+                    <div class="game-card" onclick="startGame('puzzle')"><span>🧩</span><div class="game-name">Puzzle Game</div></div>
+                    <div class="game-card" onclick="startGame('coloring')"><span>🎨</span><div class="game-name">Coloring Game</div></div>
+                </div>
+                <div id="gameArea" style="margin-top:20px;text-align:center;"></div>
+            </div>
+        </div>
+
+        <!-- AI TEACHER -->
+        <div id="section-ai" class="content-section">
+            <div class="glass-card">
+                <h2 style="text-align:center;color:#ffd700;font-size:30px;">🤖 AI Teacher - Ask Anything!</h2>
+                <div class="ai-chat-box">
+                    <div class="ai-chat-messages" id="aiMessages">
+                        <div class="ai-msg bot">🤖 नमस्ते कृष्णव! मैं आपका AI टीचर हूँ। मुझसे कुछ भी पूछो! मैं हिंदी और English दोनों में जवाब दूँगा।</div>
+                    </div>
+                    <div class="ai-input-row">
+                        <input type="text" id="aiInput" placeholder="अपना सवाल पूछो...">
+                        <button onclick="askAI()">📨 भेजो</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CERTIFICATE -->
+        <div id="section-certificate" class="content-section">
+            <div class="certificate">
+                <h2>🏆 Certificate Of Achievement</h2>
+                <div style="font-size:80px;margin:20px;">🌟👦🌟</div>
+                <p style="font-size:24px;">This Certificate Is Proudly Presented To</p>
+                <p class="name">कृष्णव छौंकर</p>
+                <p style="font-size:20px;">For Outstanding Completion Of LKG Complete Course</p>
+                <p style="font-size:18px;color:#666;">Day 1: English Alphabet | Maths | Colors | Shapes | Animals | Stories</p>
+                <p style="font-size:16px;margin-top:20px;">Date: <span id="certDate"></span></p>
+                <p style="font-size:14px;color:#999;">Krishnav Chhonkar Smart School - World's Best AI School</p>
+                <div class="gold-seal">🏅</div>
+            </div>
+        </div>
+
+        <!-- PARENTS CORNER -->
+        <div id="section-parents" class="content-section">
+            <div class="glass-card">
+                <h2 style="text-align:center;color:#ffd700;font-size:30px;">👨‍👩‍👧 Parents Corner</h2>
+                <div class="game-grid" style="margin-top:20px;">
+                    <div class="game-card" onclick="navigate('progress')"><span>📈</span><div class="game-name">Progress Dashboard</div></div>
+                    <div class="game-card" onclick="navigate('certificate')"><span>🏆</span><div class="game-name">Certificates</div></div>
+                    <div class="game-card"><span>📅</span><div class="game-name">Daily Plan</div></div>
+                    <div class="game-card"><span>🔍</span><div class="game-name">Search</div></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PROGRESS -->
+        <div id="section-progress" class="content-section">
+            <div class="glass-card">
+                <h2 style="text-align:center;color:#ffd700;">📈 Learning Progress - कृष्णव छौंकर</h2>
+                <p>🔤 English: <span id="engProgress">0%</span></p>
+                <div class="progress-bar-container"><div class="progress-bar-fill" id="engBar" style="width:0%;">0%</div></div>
+                <p>🔢 Maths: <span id="mathsProgress">0%</span></p>
+                <div class="progress-bar-container"><div class="progress-bar-fill" id="mathsBar" style="width:0%;">0%</div></div>
+                <p>📚 Stories: <span id="storyProgress">1/100</span></p>
+                <div class="progress-bar-container"><div class="progress-bar-fill" id="storyBar" style="width:1%;">1%</div></div>
+                <p>🏆 Quiz Score: <span id="quizScore">0/10</span></p>
+                <div class="game-grid" style="margin-top:20px;">
+                    <div class="game-card"><span>🏅</span><div class="game-name">Attendance: 100%</div></div>
+                    <div class="game-card"><span>⭐</span><div class="game-name">Badges: 5</div></div>
+                    <div class="game-card"><span>🎯</span><div class="game-name">Streak: Day 1</div></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUIZ -->
+        <div id="section-quiz" class="content-section">
+            <div class="glass-card" style="text-align:center;">
+                <h2 style="color:#ffd700;font-size:30px;">🏆 Quiz Zone</h2>
+                <div id="quizArea">
+                    <p id="quizQuestion" style="font-size:24px;margin:20px;">Question will appear here</p>
+                    <div id="quizOptions" style="display:flex;gap:15px;justify-content:center;flex-wrap:wrap;"></div>
+                    <p id="quizResult" style="font-size:20px;margin-top:15px;"></p>
+                    <button class="btn-3d btn-start" onclick="startQuiz()" style="margin-top:20px;">🎯 Start Quiz</button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- LETTER POPUP -->
+    <div class="popup-overlay" id="letterPopup">
+        <div class="popup">
+            <div class="big-emoji" id="popEmoji"></div>
+            <div class="big-letter" id="popLetter"></div>
+            <p style="font-size:24px;margin:10px 0;" id="popWord"></p>
+            <p style="opacity:0.7;" id="popPronounce"></p>
+            <button class="btn-3d btn-start" onclick="closePopup()" style="margin-top:15px;">✅ OK!</button>
+        </div>
+    </div>
+
+    <script>
+        // ===== GLOBAL STATE =====
+        let currentSection = 'home';
+        let drawColor = 'red';
+        let storyPage = 1;
+        let quizQuestions = [];
+        let quizIndex = 0;
+        let quizScore = 0;
+        let darkMode = true;
+
+        // ===== PARTICLES =====
+        function createParticles() {
+            const container = document.getElementById('particles');
+            const emojis = ['⭐', '🌟', '✨', '💫', '🦋', '🌈', '🎈', '💖', '🦄', '🍎', '🔤', '🎨'];
+            for (let i = 0; i < 40; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                p.style.left = Math.random() * 100 + '%';
+                p.style.fontSize = (Math.random() * 25 + 10) + 'px';
+                p.style.animationDuration = (Math.random() * 10 + 8) + 's';
+                p.style.animationDelay = Math.random() * 10 + 's';
+                container.appendChild(p);
+            }
+        }
+
+        // ===== VOICE / SPEAK =====
+        function speak(text, lang = 'hi-IN') {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = lang;
+                utterance.rate = 0.9;
+                utterance.pitch = 1.1;
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        // Auto welcome on load
+        window.addEventListener('load', () => {
+            createParticles();
+            document.getElementById('certDate').textContent = new Date().toLocaleDateString('hi-IN');
+            setTimeout(() => {
+                speak('Welcome Krishnav Chhonkar Smart School');
+            }, 500);
+            initLetterGrid();
+            initDrawing();
+            initQuizQuestions();
+        });
+
+        // ===== NAVIGATION =====
+        function navigate(section) {
+            document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+            const target = document.getElementById('section-' + section);
+            if (target) {
+                target.classList.add('active');
+                currentSection = section;
+                target.scrollIntoView({ behavior: 'smooth' });
+                if (section === 'drawing') initDrawing();
+                if (section === 'certificate') {
+                    document.getElementById('certDate').textContent = new Date().toLocaleDateString('hi-IN');
+                }
+            }
+        }
+
+        // ===== DARK/LIGHT MODE =====
+        function toggleMode() {
+            darkMode = !darkMode;
+            document.body.classList.toggle('light-mode', !darkMode);
+            speak(darkMode ? 'Dark mode activated' : 'Light mode activated', 'en-US');
+        }
+
+        // ===== LKG LETTERS =====
+        const lettersData = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map((l, i) => ({
+            letter: l,
+            small: l.toLowerCase(),
+            word: ['Apple', 'Ball', 'Cat', 'Dog', 'Elephant', 'Fish', 'Grapes', 'Hen', 'Ice cream', 'Joker', 'Kite',
+                'Lion', 'Monkey', 'Nest', 'Orange', 'Parrot', 'Queen', 'Rabbit', 'Sun', 'Tiger', 'Umbrella',
+                'Van', 'Watch', 'Xmas tree', 'Yak', 'Zebra'
+            ][i],
+            emoji: ['🍎', '⚽', '🐱', '🐶', '🐘', '🐟', '🍇', '🐔', '🍦', '🃏', '🪁', '🦁', '🐵', '🪹', '🍊', '🦜',
+                '👑', '🐰', '☀️', '🐯', '☂️', '🚐', '⌚', '🎄', '🐂', '🦓'
+            ][i],
+            pronounce: ['ए', 'बी', 'सी', 'डी', 'ई', 'एफ', 'जी', 'एच', 'आई', 'जे', 'के', 'एल', 'एम', 'एन', 'ओ', 'पी',
+                'क्यू', 'आर', 'एस', 'टी', 'यू', 'वी', 'डब्ल्यू', 'एक्स', 'वाय', 'ज़ेड'
+            ][i]
+        }));
+
+        function initLetterGrid() {
+            const grid = document.getElementById('letterGrid');
+            if (!grid) return;
+            grid.innerHTML = lettersData.map(d => `
+            <div class="letter-box" onclick="showLetter('${d.letter}')">
+              <div>${d.letter}</div>
+              <div class="small-letter">${d.small}</div>
+              <div style="font-size:24px;">${d.emoji}</div>
+            </div>
+          `).join('');
+        }
+
+        function showLetter(letter) {
+            const d = lettersData.find(l => l.letter === letter);
+            if (!d) return;
+            document.getElementById('popEmoji').textContent = d.emoji;
+            document.getElementById('popLetter').textContent = d.letter + ' ' + d.small;
+            document.getElementById('popWord').textContent = d.word;
+            document.getElementById('popPronounce').textContent = 'Pronunciation: ' + d.pronounce;
+            document.getElementById('letterPopup').classList.add('active');
+            speak(d.letter + '. ' + d.word + '. ' + d.pronounce, 'en-US');
+        }
+
+        function closePopup() {
+            document.getElementById('letterPopup').classList.remove('active');
+            window.speechSynthesis.cancel();
+        }
+
+        // ===== MATHS =====
+        function showMathsTopic(topic) {
+            const content = document.getElementById('mathsContent');
+            if (topic === 'counting') {
+                let html = '<div class="letter-grid">';
+                for (let i = 1; i <= 20; i++) {
+                    html +=
+                        `<div class="letter-box" onclick="speak('${i}', 'en-US')"><div>${i}</div><div style="font-size:20px;">${'⭐'.repeat(Math.min(i,5))}</div></div>`;
+                }
+                html += '</div>';
+                content.innerHTML = html;
+            } else if (topic === 'addition') {
+                const a = Math.floor(Math.random() * 10) + 1;
+                const b = Math.floor(Math.random() * 10) + 1;
+                content.innerHTML = `
+              <div style="text-align:center;font-size:40px;margin:20px;">
+                ${a} + ${b} = ?
+              </div>
+              <div style="text-align:center;">
+                <button class="btn-3d btn-start" onclick="speak('${a+b}', 'en-US');alert('Answer: ${a+b}')">Show Answer</button>
+                <button class="btn-3d btn-lkg" onclick="showMathsTopic('addition')">New Question</button>
+              </div>`;
+            } else if (topic === 'shapes') {
+                content.innerHTML = `
+              <div class="game-grid">
+                <div class="game-card" onclick="speak('Circle')">🔴<div class="game-name">Circle</div></div>
+                <div class="game-card" onclick="speak('Square')">🟦<div class="game-name">Square</div></div>
+                <div class="game-card" onclick="speak('Triangle')">🔺<div class="game-name">Triangle</div></div>
+                <div class="game-card" onclick="speak('Star')">⭐<div class="game-name">Star</div></div>
+                <div class="game-card" onclick="speak('Rectangle')">📏<div class="game-name">Rectangle</div></div>
+                <div class="game-card" onclick="speak('Oval')">🥚<div class="game-name">Oval</div></div>
+              </div>`;
+            } else {
+                content.innerHTML =
+                    `<p style="text-align:center;">✨ This topic will be available in the next update!</p>`;
+            }
+        }
+
+        // ===== DRAWING =====
+        function initDrawing() {
+            const canvas = document.getElementById('drawCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            let drawing = false;
+
+            canvas.onmousedown = e => { drawing = true;
+                ctx.beginPath();
+                ctx.moveTo(e.offsetX, e.offsetY); };
+            canvas.onmouseup = () => drawing = false;
+            canvas.onmousemove = e => {
+                if (!drawing) return;
+                ctx.strokeStyle = drawColor;
+                ctx.lineWidth = 4;
+                ctx.lineTo(e.offsetX, e.offsetY);
+                ctx.stroke();
+            };
+            canvas.ontouchstart = e => { e.preventDefault();
+                drawing = true; const t = e.touches[0];
+                ctx.beginPath();
+                ctx.moveTo(t.clientX - canvas.getBoundingClientRect().left, t.clientY - canvas
+                .getBoundingClientRect().top); };
+            canvas.ontouchend = () => drawing = false;
+            canvas.ontouchmove = e => {
+                e.preventDefault();
+                if (!drawing) return;
+                const t = e.touches[0];
+                ctx.strokeStyle = drawColor;
+                ctx.lineWidth = 4;
+                ctx.lineTo(t.clientX - canvas.getBoundingClientRect().left, t.clientY - canvas.getBoundingClientRect()
+                    .top);
+                ctx.stroke();
+            };
+        }
+
+        function setDrawColor(color) { drawColor = color; }
+
+        function clearCanvas() {
+            const canvas = document.getElementById('drawCanvas');
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            speak('Canvas cleared');
+        }
+
+        function saveDrawing() {
+            const canvas = document.getElementById('drawCanvas');
+            const link = document.createElement('a');
+            link.download = 'krishnav-artwork.png';
+            link.href = canvas.toDataURL();
+            link.click();
+            speak('Artwork saved');
+        }
+
+        function aiDrawingSuggestion() {
+            const suggestions = ['🐘 Elephant', '🏠 House', '🌳 Tree', '🚗 Car', '🌈 Rainbow', '🦖 Dinosaur', '🌸 Flower',
+                '☀️ Sun'
+            ];
+            const s = suggestions[Math.floor(Math.random() * suggestions.length)];
+            alert('🤖 AI Suggests: Draw a ' + s + '!');
+            speak('AI suggests: Draw a ' + s);
+        }
+
+        // ===== STORIES =====
+        const stories = [
+            { title: '🦕 छोटा डायनासोर और जादुई जंगल', img: '🦕',
+                text: 'एक बार की बात है, एक छोटा सा डायनासोर था जिसका नाम गोलू था। वो एक जादुई जंगल में रहता था जहाँ पेड़ बातें करते थे और फूल गाना गाते थे! 🌳🌸 गोलू को आइसक्रीम बहुत पसंद थी। एक दिन उसने उड़ना सीख लिया और चाँद पर जा पहुँचा! 🚀🌙' },
+            { title: '🐰 खरगोश और कछुआ', img: '🐰',
+                text: 'एक बार एक खरगोश और कछुए की रेस हुई। खरगोश बहुत तेज़ था लेकिन वो बीच में सो गया। कछुआ धीरे-धीरे चलता रहा और जीत गया! 🐢🏆 सीख: धीरे और लगातार चलने वाला ही जीतता है।' },
+            { title: '🦁 शेर और चूहा', img: '🦁',
+                text: 'एक बड़े शेर ने एक छोटे चूहे को पकड़ लिया। चूहे ने विनती की और शेर ने उसे छोड़ दिया। बाद में शेर जाल में फँस गया तो चूहे ने जाल काटकर उसे बचाया! 🐭❤️ सीख: दया का फल हमेशा मीठा होता है।' },
+            { title: '🐜 चींटी और टिड्डा', img: '🐜',
+                text: 'गर्मियों में चींटी मेहनत करके खाना इकट्ठा कर रही थी। टिड्डा सिर्फ गाना गा रहा था। सर्दी आई तो टिड्डे के पास खाना नहीं था। चींटी ने उसकी मदद की। 🎵❄️ सीख: मेहनत का फल मीठा होता है।' },
+            { title: '🐔 सोने का अंडा', img: '🐔',
+                text: 'एक किसान के पास एक मुर्गी थी जो रोज़ सोने का अंडा देती थी। किसान लालची बन गया और उसने मुर्गी को काट दिया ताकि सारे अंडे एक साथ निकाल ले। अंदर कुछ नहीं था! 🥚💔 सीख: लालच बुरी बला है।' },
+        ];
+
+        function updateStory() {
+            const s = stories[storyPage - 1];
+            document.getElementById('storyImg').textContent = s.img;
+            document.getElementById('storyTitle').textContent = 'Day ' + storyPage + ': ' + s.title;
+            document.getElementById('storyText').textContent = s.text;
+            document.getElementById('storyPageNum').textContent = 'Page ' + storyPage + ' of ' + stories.length;
+            document.getElementById('storyBar').style.width = (storyPage / stories.length * 100) + '%';
+            document.getElementById('storyProgress').textContent = storyPage + '/' + stories.length;
+        }
+
+        function nextStory() {
+            if (storyPage < stories.length) { storyPage++;
+                updateStory();
+                speak(stories[storyPage - 1].text.substring(0, 100)); }
+        }
+
+        function prevStory() {
+            if (storyPage > 1) { storyPage--;
+                updateStory();
+                speak(stories[storyPage - 1].text.substring(0, 100)); }
+        }
+
+        function readStoryAloud() {
+            speak(stories[storyPage - 1].text);
+        }
+
+        // ===== GAMES =====
+        function startGame(game) {
+            const area = document.getElementById('gameArea');
+            if (game === 'memory') {
+                area.innerHTML =
+                    '<p style="font-size:30px;">🧠 Memory Game</p><p>Match the pairs!</p><div class="game-grid">' +
+                    ['🍎', '🍎', '⚽', '⚽', '🐱', '🐱', '🌟', '🌟'].sort(() => Math.random() - 0.5).map(e =>
+                        `<div class="game-card" onclick="this.textContent='${e}';speak('${e}')">❓</div>`).join('') +
+                    '</div>';
+            } else if (game === 'alphabet') {
+                area.innerHTML =
+                    '<p style="font-size:30px;">🔤 Alphabet Game</p><p>Find the letter!</p><div class="letter-grid">' +
+                    lettersData.slice(0, 8).map(d => `<div class="letter-box" onclick="speak('${d.letter}')">${d.letter}</div>`)
+                    .join('') + '</div>';
+            } else if (game === 'number') {
+                area.innerHTML =
+                    '<p style="font-size:30px;">🔢 Number Game</p><p>Click the numbers in order!</p><div class="letter-grid">';
+                for (let i = 1; i <= 10; i++) area.innerHTML +=
+                    `<div class="letter-box" onclick="speak('${i}')">${i}</div>`;
+                area.innerHTML += '</div>';
+            } else {
+                area.innerHTML =
+                    '<p style="font-size:30px;">🎮 ' + game + ' Game</p><p>Coming soon with more features!</p>';
+            }
+        }
+
+        // ===== AI TEACHER =====
+        function askAI() {
+            const input = document.getElementById('aiInput');
+            const question = input.value.trim();
+            if (!question) return;
+
+            const messages = document.getElementById('aiMessages');
+            messages.innerHTML += `<div class="ai-msg user">🧒 ${question}</div>`;
+
+            let answer = '';
+            const q = question.toLowerCase();
+            if (q.includes('a') || q.includes('ए')) answer =
+                '🔤 A for Apple 🍎! A is the first letter of the alphabet.';
+            else if (q.includes('संख्या') || q.includes('number')) answer =
+                '🔢 1, 2, 3... गिनती सीखो! Counting is fun!';
+            else if (q.includes('रंग') || q.includes('color')) answer =
+                '🎨 Red, Blue, Green, Yellow! रंग बहुत सुंदर होते हैं!';
+            else if (q.includes('जानवर') || q.includes('animal')) answer =
+                '🐘 Elephant, 🦁 Lion, 🐵 Monkey! जानवर हमारे दोस्त हैं!';
+            else answer = '🤖 बहुत अच्छा सवाल कृष्णव! मैं हर दिन नई चीज़ें सीख रहा हूँ। कल फिर पूछना! 🌟';
+
+            messages.innerHTML += `<div class="ai-msg bot">🤖 ${answer}</div>`;
+            messages.scrollTop = messages.scrollHeight;
+            input.value = '';
+            speak(answer);
+        }
+
+        // ===== QUIZ =====
+        function initQuizQuestions() {
+            quizQuestions = [
+                { q: '🔤 A किसके लिए है?', opts: ['Apple 🍎', 'Ball ⚽', 'Cat 🐱'], ans: 'Apple 🍎' },
+                { q: '🔢 2+2 = ?', opts: ['3', '4', '5'], ans: '4' },
+                { q: '🎨 आसमान का रंग?', opts: ['Red', 'Blue', 'Green'], ans: 'Blue' },
+                { q: '🐘 यह कौन है? (हाथी)', opts: ['शेर', 'हाथी', 'बंदर'], ans: 'हाथी' },
+                { q: '🍎 यह कौन सा फल है?', opts: ['केला', 'आम', 'सेब'], ans: 'सेब' },
+            ];
+        }
+
+        function startQuiz() {
+            quizIndex = 0;
+            quizScore = 0;
+            document.getElementById('quizResult').textContent = '';
+            showQuizQuestion();
+        }
+
+        function showQuizQuestion() {
+            if (quizIndex >= quizQuestions.length) {
+                document.getElementById('quizQuestion').textContent = '🎉 Quiz Complete!';
+                document.getElementById('quizOptions').innerHTML = '';
+                document.getElementById('quizResult').textContent =
+                    `⭐ Your Score: ${quizScore}/${quizQuestions.length} ⭐`;
+                document.getElementById('quizScore').textContent = quizScore + '/' + quizQuestions.length;
+                speak('Quiz complete! Your score is ' + quizScore + ' out of ' + quizQuestions.length);
+                return;
+            }
+            const q = quizQuestions[quizIndex];
+            document.getElementById('quizQuestion').textContent = 'Q' + (quizIndex + 1) + ': ' + q.q;
+            document.getElementById('quizOptions').innerHTML = q.opts.map(o =>
+                `<button class="btn-3d btn-lkg" onclick="answerQuiz('${o}')">${o}</button>`).join('');
+        }
+
+        function answerQuiz(selected) {
+            const q = quizQuestions[quizIndex];
+            if (selected === q.ans) {
+                quizScore++;
+                document.getElementById('quizResult').textContent = '✅ Correct! ⭐';
+                speak('Correct!');
+            } else {
+                document.getElementById('quizResult').textContent = '❌ Wrong! Answer: ' + q.ans;
+                speak('Wrong. The correct answer is ' + q.ans);
+            }
+            quizIndex++;
+            document.getElementById('quizScore').textContent = quizScore + '/' + quizQuestions.length;
+            setTimeout(showQuizQuestion, 1500);
+        }
+
+        // ===== INIT =====
+        initLetterGrid();
+        initQuizQuestions();
+        updateStory();
+    </script>
+</body>
+</html>
